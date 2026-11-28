@@ -73,6 +73,18 @@ header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:spac
 #map .county[data-c="09007"].sel{stroke-width:.8}
 #map .lbl{font-size:10px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:3px;pointer-events:none;text-anchor:middle}
 #map .inset{fill:none;stroke:var(--muted);stroke-dasharray:3 3}
+#map .hit,#map .hitbox{fill:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#map .hitbox.sel{stroke:var(--ink);stroke-width:2.4;stroke-dasharray:none}
+#map .seltag-bg{fill:var(--ink)}
+#map .seltag-t{fill:var(--bg);font-size:15px;font-weight:700}
+.picker{display:grid;gap:8px;margin-top:12px}
+.picker .grp{display:grid;grid-template-columns:3em minmax(0,1fr);gap:6px;align-items:start}
+.picker .grp>span{font-size:12px;color:var(--muted);padding-top:9px}
+.picker .row{display:flex;flex-wrap:wrap;gap:6px}
+.picker button{font:inherit;font-size:14px;font-weight:500;min-height:38px;padding:4px 10px 4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.picker button i{width:10px;height:10px;border-radius:2px;background:var(--land);flex:none}
+.picker button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.picker button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #map .insetlbl{font-size:10px;fill:var(--muted)}
 .maphint{font-size:12px;color:var(--muted);margin-top:8px}
 
@@ -167,6 +179,7 @@ footer a{color:inherit}
   <div class="grid">
     <div class="panel mapbox">
       <svg id="map" viewBox="0 0 520 640" role="img" aria-label="台灣各縣市開票地圖"></svg>
+      <div class="picker" id="picker" aria-label="選擇縣市"></div>
       <div class="maphint" id="mapHint">顏色＝目前領先的政黨，顏色越深代表開出的投票所越多。點縣市看明細。</div>
     </div>
 
@@ -183,6 +196,7 @@ footer a{color:inherit}
   <footer>
     <span>資料來源：中央選舉委員會 選舉計票資訊查詢網站（<a href="https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html" target="_blank" rel="noopener">vote.cec.gov.tw</a>），為各投票所回報的累計數字，非最終公告結果。</span>
     <span>資料由 GitHub 自動程式每分鐘向中選會抓取，網頁約每 75 秒讀一次；看到的數字可能比中選會晚 1～5 分鐘。</span>
+    <span>電視台的數字來自記者在投票所現場回報，通常比中選會官方快；本頁只用中選會官方數字。</span>
     <span>「暫列當選」是依目前票數排名推算（含婦女保障名額），僅供參考；最終以中選會公告為準。</span>
   </footer>
 </div>
@@ -304,7 +318,19 @@ async function initMap(){
     .attr("class","lbl")
     .attr("x",f=>paths[f.properties.COUNTYCODE].c[0]+((nudge[f.properties.COUNTYCODE]||[0,0])[0]))
     .attr("y",f=>paths[f.properties.COUNTYCODE].c[1]+((nudge[f.properties.COUNTYCODE]||[0,0])[1]))
-    .text(f=>short(f.properties.COUNTYNAME.replace("台","臺")));
+    .text(f=>({"10018":"竹市","10004":"竹縣","10020":"嘉市","10010":"嘉縣"})[f.properties.COUNTYCODE]||short(f.properties.COUNTYNAME.replace("台","臺")));
+  // 小縣市在地圖上很難點，加一圈看不見的大範圍按鈕
+  const small=["63000","10017","10018","10020"];
+  g.selectAll("circle.hit").data(small).join("circle").attr("class","hit")
+    .attr("cx",c=>paths[c].c[0]+((nudge[c]||[0,0])[0])).attr("cy",c=>paths[c].c[1]+((nudge[c]||[0,0])[1])-3).attr("r",15)
+    .on("click",(e,c)=>select(c));
+  for(const [code,[[x0,y0],[x1,y1]]] of Object.entries(insets)){
+    g.append("rect").attr("class","hitbox").attr("data-c",code).attr("x",x0).attr("y",y0).attr("width",x1-x0).attr("height",y1-y0).attr("rx",4)
+      .on("click",()=>select(code));
+  }
+  const tag=svg.append("g").attr("class","seltag").attr("transform",`translate(${W-14},26)`);
+  tag.append("rect").attr("class","seltag-bg").attr("rx",5).attr("height",30).attr("y",-21);
+  tag.append("text").attr("class","seltag-t").attr("text-anchor","end");
 }
 function paintMap(){
   if(!geo||!DATA) return;
@@ -315,15 +341,18 @@ function paintMap(){
       const m=mayorOf(c);
       if(m&&m.lead){ fill=pc(m.lead.party); op=m.won?1:0.55+0.45*m.rp;
         tip=`${name}｜${m.won?"當選":"領先"}：${m.lead.name}（${ps(m.lead.party)}）${m.lead.pct}%｜開票 ${(m.rp*100).toFixed(1)}%`; }
-      else tip=`${name}｜尚未開出票數`;
+      else tip=`${name}｜中選會尚未回報票數`;
     }else{
       const s=councilSeats(c), t=topParty(s.seats);
       if(t){ fill=pc(t[0]); op=0.55+0.45*(s.counted/(s.total||1));
         tip=`${name}｜議員暫列席次最多：${ps(t[0])} ${t[1]} 席／${s.total} 席`; }
-      else tip=`${name}｜議員尚未開出票數`;
+      else tip=`${name}｜議員：中選會尚未回報票數`;
     }
     d3.select(this).attr("fill",fill).attr("fill-opacity",op).classed("sel",c===SEL).select("title").text(tip);
   });
+  d3.selectAll("#map rect.hitbox").classed("sel",function(){ return this.getAttribute("data-c")===SEL; });
+  const t=d3.select("#map .seltag-t").text(`已選：${areaName(SEL)}`);
+  const n=t.node(); if(n){ const w=n.getComputedTextLength(); d3.select("#map .seltag-bg").attr("x",-w-12).attr("width",w+24); d3.select("#map .seltag-t").attr("x",0); }
 }
 const areaName=c=>(DATA.areas.find(a=>a.c===c)||{}).name||c;
 
@@ -336,7 +365,7 @@ function legend(){
     else { const t=topParty(councilSeats(a.c).seats); if(t) seen.add(t[0]); }
   }
   for(const p of seen){ const s=el("span"); const i=el("i"); i.style.background=pc(p); s.append(i,ps(p)); box.append(s); }
-  const s=el("span"); const i=el("i"); i.style.background="var(--land)"; s.append(i,"尚未開出"); box.append(s);
+  const s=el("span"); const i=el("i"); i.style.background="var(--land)"; s.append(i,"中選會尚未回報"); box.append(s);
 }
 function partyRows(list,max){
   const wrap=el("div","partyrows");
@@ -417,6 +446,7 @@ function detail(){
     box.append(head);
     if(!m){ box.append(el("div","empty","資料讀取中…")); return; }
     const pr=el("div","prog"); const i=el("i"); i.style.width=(m.rp*100)+"%"; pr.append(i); pr.style.margin="8px 0 6px"; box.append(pr);
+    if(!m.total) box.append(el("div","empty","中選會還沒收到這個縣市任何投票所的開票結果。電視台可能已經有記者在現場回報的數字，中選會官方會比較慢。"));
     for(const x of m.sorted) box.append(candRow(x,m.total, x.elected?"won": (m.total&&x===m.sorted[0]&&!m.won?"lead":"")));
   }else{
     const s=councilSeats(SEL);
@@ -434,7 +464,7 @@ function detail(){
       if(d){
         const p=projectDistrict(d);
         for(const x of p.cs) if(p.winners.has(x.no)){ const i=el("i"); i.style.background=pc(x.party); i.title=`${x.name}（${ps(x.party)}）`; chips.append(i); }
-        if(!p.total) chips.append(el("span","pill","尚未開出"));
+        if(!p.total) chips.append(el("span","pill","尚未回報"));
         meta.textContent=`${d.seats} 席・${d.stations? (d.reported/d.stations*100).toFixed(0):0}%`;
         sum.append(chips,meta); det.append(sum);
         const body=el("div","body");
@@ -449,6 +479,22 @@ function detail(){
     }
   }
 }
+const REGIONS=[["北部",["63000","65000","10017","68000","10018","10004","10002"]],["中部",["10005","66000","10007","10008","10009"]],
+  ["南部",["10020","10010","67000","64000","10013"]],["東部",["10015","10014"]],["離島",["10016","09020","09007"]]];
+function picker(){
+  const box=document.getElementById("picker"); box.replaceChildren();
+  for(const [label,codes] of REGIONS){
+    const grp=el("div","grp"); grp.append(el("span",null,label)); const row=el("div","row");
+    for(const c of codes){
+      const b=el("button"); b.type="button"; b.setAttribute("aria-pressed",c===SEL);
+      const i=el("i");
+      if(MODE==="mayor"){ const m=mayorOf(c); if(m&&m.lead) i.style.background=pc(m.lead.party); }
+      else { const t=topParty(councilSeats(c).seats); if(t) i.style.background=pc(t[0]); }
+      b.append(i, ["10018","10004","10020","10010"].includes(c)? areaName(c) : areaName(c).replace(/[縣市]$/,"")); b.addEventListener("click",()=>select(c)); row.append(b);
+    }
+    grp.append(row); box.append(grp);
+  }
+}
 function cards(){
   const box=document.getElementById("cards"); box.replaceChildren();
   document.getElementById("cardsTitle").textContent= MODE==="mayor"?"各縣市長一覽":"各縣市議員一覽";
@@ -461,7 +507,7 @@ function cards(){
       const m=mayorOf(a.c);
       if(m&&m.lead){ b.style.borderLeftColor=pc(m.lead.party); who.textContent=`${m.lead.name}・${ps(m.lead.party)} ${m.lead.pct}%`;
         meta.append(el("span",null,`差距 ${m.margin.toFixed(1)} 個百分點`)); }
-      else { who.textContent="尚未開出票數"; meta.append(el("span",null,"")); }
+      else { who.textContent="中選會尚未回報"; meta.append(el("span",null,"")); }
       rp=m?m.rp:0;
       top.append(el("span",null,a.name), el("span","pill"+(m&&m.won?" win":(rp>=1?" done":"")), m&&m.won?"當選":(rp>=1?"開完":`${(rp*100).toFixed(0)}%`)));
       meta.append(el("span","num",m?`${fmt(m.reported)}/${fmt(m.stations)}`:""));
@@ -471,7 +517,7 @@ function cards(){
       const r1=ds.reduce((x,d)=>x+d.reported,0), r2=ds.reduce((x,d)=>x+d.stations,0); rp=r2?r1/r2:0;
       if(t){ b.style.borderLeftColor=pc(t[0]);
         who.textContent=Object.entries(s.seats).sort((x,y)=>y[1]-x[1]).slice(0,3).map(([p,n])=>`${ps(p)}${n}`).join("・"); }
-      else who.textContent= ds.length?"尚未開出票數":"抓取中…";
+      else who.textContent= ds.length?"中選會尚未回報":"抓取中…";
       top.append(el("span",null,a.name), el("span","pill"+(rp>=1?" done":""), rp>=1?"開完":`${(rp*100).toFixed(0)}%`));
       meta.append(el("span",null,`${s.total||"—"} 席`), el("span","num",`${a.districts.length} 區`));
     }
@@ -492,10 +538,10 @@ function statusBar(){
   else if(recentErr.length>=5){ bn.hidden=false; bn.className="banner warn"; bn.textContent=`最近 2 分鐘有 ${recentErr.length} 筆資料抓取失敗（例如：${recentErr[0].where}），程式會自動重試。`; }
   else bn.hidden=true;
 }
-function render(){ if(!DATA) return; statusBar(); legend(); paintMap(); summary(); detail(); cards();
+function render(){ if(!DATA) return; statusBar(); legend(); paintMap(); picker(); summary(); detail(); cards();
   document.getElementById("mapHint").textContent= MODE==="mayor"
-    ? "顏色＝目前領先的政黨，顏色越深代表開出的投票所越多。點縣市看明細。"
-    : "顏色＝暫列當選席次最多的政黨，顏色越深代表開出越多。點縣市看各選區。";
+    ? "顏色＝目前領先的政黨，顏色越深代表開出的投票所越多。點地圖或上面的縣市按鈕看明細。"
+    : "顏色＝暫列當選席次最多的政黨，顏色越深代表開出越多。點地圖或上面的縣市按鈕看各選區。";
 }
 function select(c){ SEL=c; save(); render(); if(innerWidth<=900) document.getElementById("detail").scrollIntoView({behavior:"smooth",block:"start"}); }
 function setMode(m){ MODE=m; save();
