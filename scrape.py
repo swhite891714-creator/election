@@ -184,6 +184,24 @@ def push(datafile):
         git("push", "-q", "-f", f"https://x-access-token:{token}@github.com/{repo}.git", "data")
 
 
+_last_deploy = 0
+
+
+def trigger_deploy():
+    """叫「發布網頁」把最新 data.json 發布到網址上（最多約每 50 秒一次）。"""
+    global _last_deploy
+    if time.time() - _last_deploy < 50:
+        return
+    repo, token = os.environ["REPO"], os.environ["GITHUB_TOKEN"]
+    req = urllib.request.Request(
+        f"https://api.github.com/repos/{repo}/actions/workflows/deploy.yml/dispatches",
+        data=b'{"ref":"main"}', method="POST",
+        headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+                 "Content-Type": "application/json", "User-Agent": UA})
+    urllib.request.urlopen(req, timeout=15).read()
+    _last_deploy = time.time()
+
+
 def all_done():
     ms = [state["mayor"].get(a["c"]) for a in AREAS]
     cs = [state["council"].get(f"{a['c']}-{d['y']}") for a in AREAS for d in a["districts"]]
@@ -211,6 +229,10 @@ def main():
                 push(out)
             except subprocess.CalledProcessError as e:
                 note_error("推送資料到 GitHub", (e.stderr or b"").decode()[-200:])
+            try:
+                trigger_deploy()
+            except Exception as e:  # noqa: BLE001
+                note_error("觸發發布網頁", e)
         print(f"{datetime.now(TW):%H:%M:%S} 第 {n+1} 輪：成功 {ok}/{total}，花 {time.time()-t0:.1f} 秒", flush=True)
         n += 1
         if args.once:

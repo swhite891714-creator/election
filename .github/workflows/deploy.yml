@@ -1,0 +1,39 @@
+name: 發布網頁
+
+on:
+  workflow_dispatch:        # 抓取程式每推一次新資料就會叫它發布
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages             # 只保留最新一次，舊的排隊會被取代
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 組合網頁＋最新開票資料
+        run: |
+          mkdir -p _site
+          cp index.html counties.json areas.json .nojekyll _site/
+          if git fetch -q --depth 1 origin data; then
+            git show FETCH_HEAD:data.json > _site/data.json
+          else
+            echo "還沒有 data 分支，先不放資料"
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: d
+        uses: actions/deploy-pages@v4

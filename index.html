@@ -510,21 +510,29 @@ function timedFetch(url,opt={},ms=15000){
 async function fetchData(force){
   lastErr=[];
   if(!REPO){ const r=await timedFetch("data.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) throw new Error(r.status); lastSrc="本機"; return r.json(); }
-  const tries=[];
+  // 1) 網址本身的 data.json（每分鐘發布，沒有次數限制）  2) GitHub API  3) raw（最多晚 5 分鐘）
+  const tries=[["網頁",()=>timedFetch(`data.json?t=${Date.now()}`,{cache:"no-store"})]];
   if(Date.now()>apiBlockedUntil) tries.push(["API",()=>timedFetch(`https://api.github.com/repos/${REPO.owner}/${REPO.repo}/contents/data.json?ref=data`,
         {headers:{Accept:"application/vnd.github.raw"}, cache: force?"no-cache":"default"})]);
   tries.push(["raw",()=>timedFetch(`https://raw.githubusercontent.com/${REPO.owner}/${REPO.repo}/data/data.json?t=${Math.floor(Date.now()/30000)}`,{cache:"no-store"})]);
+  let best=null;
   for(const [name,go] of tries){
     try{
       const r=await go();
-      if(r.ok){ const j=await r.json(); if(!j||!j.mayor) throw new Error("內容不完整"); lastSrc=name; return j; }
+      if(r.ok){
+        const j=await r.json(); if(!j||!j.mayor) throw new Error("內容不完整");
+        if(!best || (j.lastMainRound||0)>(best.j.lastMainRound||0)) best={j,name};
+        if(Date.now()/1000-(best.j.lastMainRound||0)<150) break;   // 夠新就不用再試下一個
+        continue;
+      }
       if(name==="API"&&(r.status===403||r.status===429)) apiBlockedUntil=Date.now()+10*60*1000;
       lastErr.push(`${name} ${r.status}`);
     }catch(e){
-      if(name==="API") apiBlockedUntil=Date.now()+3*60*1000;   // 手機網路常被 GitHub 限流，先改走 raw
+      if(name==="API") apiBlockedUntil=Date.now()+3*60*1000;
       lastErr.push(`${name} ${e.name==="AbortError"?"逾時":(e.message||e)}`);
     }
   }
+  if(best){ lastSrc=best.name; return best.j; }
   throw new Error(lastErr.join("、"));
 }
 let loading=false;

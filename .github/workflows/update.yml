@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write          # 讓抓取程式可以叫「發布網頁」
 
 concurrency:
   group: scrape            # 同一時間只跑一個，下一個排隊接手
