@@ -26,7 +26,7 @@ HERE = Path(__file__).resolve().parent
 UA = "Mozilla/5.0 (election dashboard; github actions)"
 TW = timezone(timedelta(hours=8))
 STOP_AFTER = datetime(2026, 11, 29, 12, 0, tzinfo=TW)   # 過了這個時間就不再抓
-WORKERS = 4                                             # 同時最多幾個請求
+WORKERS = 8                                             # 同時最多幾個請求
 
 AREAS = json.loads((HERE / "areas.json").read_text(encoding="utf-8"))
 def serial(c, y="00"):
