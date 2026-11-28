@@ -32,7 +32,7 @@
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.5}
 .num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
-.wrap{max-width:1440px;margin:0 auto;padding-block:16px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1440px;margin:0 auto;padding-block:16px 88px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;padding-bottom:14px;border-bottom:3px solid var(--ink)}
 .brand h1{margin:0;font-size:clamp(22px,3vw,32px);font-weight:900;letter-spacing:.02em;text-wrap:balance}
 .brand h1 .live{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#fff;background:var(--accent);padding:2px 9px 2px 8px;border-radius:3px;vertical-align:middle;margin-left:10px;letter-spacing:.12em}
@@ -148,6 +148,13 @@ header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:spac
 .dist .cand.proj .nm::after{content:"暫列當選";font-size:10px;font-weight:700;color:var(--bg);background:var(--muted);padding:0 5px;border-radius:3px}
 .dist .cand.won .nm::after{content:"當選"}
 .empty{color:var(--muted);font-size:13px;padding:10px 0}
+.totop{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:20;
+  display:flex;align-items:center;gap:6px;font:inherit;font-size:15px;font-weight:700;padding:12px 18px;border-radius:999px;border:0;
+  background:var(--ink);color:var(--bg);box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;transition:opacity .2s,transform .2s}
+.totop svg{width:18px;height:18px}
+.totop.off{opacity:0;transform:translateY(12px);pointer-events:none}
+.totop:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.totop{transition:none}}
 footer{margin-top:28px;color:var(--muted);font-size:12px;display:grid;gap:4px}
 footer a{color:inherit}
 </style>
@@ -201,6 +208,7 @@ footer a{color:inherit}
   </footer>
 </div>
 
+<button type="button" class="totop off" id="toTop" aria-label="回到頂端"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>回到頂端</button>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
 <script>
@@ -590,6 +598,14 @@ async function fetchData(force){
   throw new Error(lastErr.join("、"));
 }
 /* 有新版就自動重新載入（手機瀏覽器會暫存舊網頁，這樣不用手動清除） */
+/* 回到頂端：往下滑超過一個畫面高度才出現 */
+const toTop=document.getElementById("toTop");
+const syncTop=()=>toTop.classList.toggle("off", scrollY < innerHeight*0.8);
+addEventListener("scroll",syncTop,{passive:true}); syncTop();
+toTop.addEventListener("click",()=>{
+  const smooth=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+  scrollTo({top:0,behavior:smooth?"smooth":"auto"});
+});
 let lastVerCheck=0;
 async function checkVersion(){
   if(!REPO || BUILD.startsWith("__") || Date.now()-lastVerCheck<60000) return;
