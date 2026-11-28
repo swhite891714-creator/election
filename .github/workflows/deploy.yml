@@ -26,6 +26,8 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html counties.json areas.json .nojekyll manifest.json apple-touch-icon.png icon-512.png _site/
+          echo "${{ github.sha }}" > _site/version.txt
+          sed -i "s/__BUILD__/${{ github.sha }}/" _site/index.html
           if git fetch -q --depth 1 origin data; then
             git show FETCH_HEAD:data.json > _site/data.json
           else

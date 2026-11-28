@@ -202,6 +202,7 @@ const PARTY = {
   "台灣綠黨":{s:"綠黨",c:"#5aaa3c"},
   "社會民主黨":{s:"社民黨",c:"#d6336c"},
 };
+const BUILD = "__BUILD__";   // 發布時換成這一版的編號
 const OTHER = "#a77bb5";
 const pc = p => (PARTY[p]||{}).c || OTHER;
 const ps = p => (PARTY[p]||{}).s || p || "—";
@@ -542,11 +543,27 @@ async function fetchData(force){
   if(best){ lastSrc=best.name; return best.j; }
   throw new Error(lastErr.join("、"));
 }
+/* 有新版就自動重新載入（手機瀏覽器會暫存舊網頁，這樣不用手動清除） */
+let lastVerCheck=0;
+async function checkVersion(){
+  if(!REPO || BUILD.startsWith("__") || Date.now()-lastVerCheck<60000) return;
+  lastVerCheck=Date.now();
+  try{
+    const r=await timedFetch(`version.txt?t=${Date.now()}`,{cache:"no-store"},8000); if(!r.ok) return;
+    const v=(await r.text()).trim();
+    if(v && v!==BUILD){
+      let tried=""; try{ tried=sessionStorage.getItem("ev-reload")||""; }catch(e){}
+      if(tried===v) return;   // 已經試過一次，避免無限重新整理
+      try{ sessionStorage.setItem("ev-reload",v); }catch(e){}
+      const u=new URL(location.href); u.searchParams.set("v",v.slice(0,7)); location.replace(u.toString());
+    }
+  }catch(e){}
+}
 let loading=false;
 async function load(force){
   if(loading) return; loading=true;
   try{
-    DATA=await fetchData(force); render();
+    DATA=await fetchData(force); render(); checkVersion();
   }catch(e){
     const bn=document.getElementById("banner"); bn.hidden=false; bn.className="banner bad";
     bn.textContent= (DATA? "這次讀取資料失敗，畫面先顯示上一份數字，稍後會自動再試。" : "讀不到開票資料，稍後會自動再試。可以按「立即更新」重試。")+`（原因：${e.message||e}）`;
