@@ -1,0 +1,1 @@
+{"name": "2026 開票儀錶盤", "short_name": "開票", "start_url": "./", "display": "standalone", "background_color": "#f3f4f1", "theme_color": "#c8102e", "icons": [{"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}]}

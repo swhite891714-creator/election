@@ -25,7 +25,7 @@ jobs:
       - name: 組合網頁＋最新開票資料
         run: |
           mkdir -p _site
-          cp index.html counties.json areas.json .nojekyll _site/
+          cp index.html counties.json areas.json .nojekyll manifest.json apple-touch-icon.png icon-512.png _site/
           if git fetch -q --depth 1 origin data; then
             git show FETCH_HEAD:data.json > _site/data.json
           else
