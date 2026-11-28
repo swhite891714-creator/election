@@ -147,6 +147,15 @@ header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:spac
 .dist .cand.proj{background:linear-gradient(90deg,var(--soft),transparent)}
 .dist .cand.proj .nm::after{content:"暫列當選";font-size:10px;font-weight:700;color:var(--bg);background:var(--muted);padding:0 5px;border-radius:3px}
 .dist .cand.won .nm::after{content:"當選"}
+.vctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px;margin:12px 0 8px}
+@media (max-width:520px){.vctl{grid-template-columns:minmax(0,1fr)}}
+.vctl select,.vctl input{font:inherit;font-size:15px;min-height:42px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);min-width:0;width:100%}
+.vctl select:focus-visible,.vctl input:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.vflt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.vflt button{font:inherit;font-size:13px;font-weight:500;min-height:34px;padding:2px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);cursor:pointer}
+.vflt button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#vList .dist summary .chips{align-items:center;gap:6px;font-size:13px;color:var(--muted);flex-wrap:nowrap;overflow:hidden;white-space:nowrap}
+#vList .dist summary .chips span{overflow:hidden;text-overflow:ellipsis}
 .empty{color:var(--muted);font-size:13px;padding:10px 0}
 .totop{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:20;
   display:flex;align-items:center;gap:6px;font:inherit;font-size:15px;font-weight:700;padding:12px 18px;border-radius:999px;border:0;
@@ -179,6 +188,7 @@ footer a{color:inherit}
     <div class="seg" role="group" aria-label="選舉類別">
       <button id="mMayor" aria-pressed="true">縣市長</button>
       <button id="mCouncil" aria-pressed="false">議員</button>
+      <button id="mVillage" aria-pressed="false">村里長</button>
     </div>
     <div class="legend" id="legend"></div>
   </div>
@@ -342,6 +352,7 @@ async function initMap(){
 }
 function paintMap(){
   if(!geo||!DATA) return;
+  if(MODE==="village") return vPaintMap();
   d3.selectAll("#map path.county").each(function(f){
     const c=f.properties.COUNTYCODE, name=areaName(c);
     let fill="var(--land)", op=1, tip=name;
@@ -366,6 +377,7 @@ const areaName=c=>(DATA.areas.find(a=>a.c===c)||{}).name||c;
 
 /* ---------- 畫面 ---------- */
 function legend(){
+  if(MODE==="village") return vLegend();
   const box=document.getElementById("legend"); box.replaceChildren();
   const seen=new Set();
   for(const a of DATA.areas){
@@ -385,6 +397,7 @@ function partyRows(list,max){
   return wrap;
 }
 function summary(){
+  if(MODE==="village") return vSummary();
   const box=document.getElementById("summary"); box.replaceChildren();
   if(MODE==="mayor"){
     const ms=DATA.areas.map(a=>mayorOf(a.c)).filter(Boolean);
@@ -445,6 +458,8 @@ function candRow(x,total,cls){
   r.append(el("div","no",x.no),nm,vv,bar); return r;
 }
 function detail(){
+  if(MODE==="village") return vDetail();
+  vKey="";
   const box=document.getElementById("detail"); box.replaceChildren();
   const name=areaName(SEL);
   if(MODE==="mayor"){
@@ -496,7 +511,8 @@ function picker(){
     for(const c of codes){
       const b=el("button"); b.type="button"; b.setAttribute("aria-pressed",c===SEL);
       const i=el("i");
-      if(MODE==="mayor"){ const m=mayorOf(c); if(m&&m.lead) i.style.background=pc(m.lead.party); }
+      if(MODE==="village"){ const vs=VIL.sum&&VIL.sum.counties[c]; if(vs&&vs.total){ i.style.background="var(--ink)"; i.style.opacity=0.15+0.85*vs.done/vs.total; } }
+      else if(MODE==="mayor"){ const m=mayorOf(c); if(m&&m.lead) i.style.background=pc(m.lead.party); }
       else { const t=topParty(councilSeats(c).seats); if(t) i.style.background=pc(t[0]); }
       b.append(i, ["10018","10004","10020","10010"].includes(c)? areaName(c) : areaName(c).replace(/[縣市]$/,"")); b.addEventListener("click",()=>select(c)); row.append(b);
     }
@@ -504,6 +520,7 @@ function picker(){
   }
 }
 function cards(){
+  if(MODE==="village") return vCards();
   const box=document.getElementById("cards"); box.replaceChildren();
   document.getElementById("cardsTitle").textContent= MODE==="mayor"?"各縣市長一覽":"各縣市議員一覽";
   document.getElementById("cardsNote").textContent= MODE==="mayor"?"左側色條＝領先政黨":"左側色條＝暫列席次最多的政黨";
@@ -547,16 +564,174 @@ function statusBar(){
   else bn.hidden=true;
 }
 function render(){ if(!DATA) return; statusBar(); legend(); paintMap(); picker(); summary(); detail(); cards();
-  document.getElementById("mapHint").textContent= MODE==="mayor"
+  document.getElementById("mapHint").textContent= MODE==="village"
+    ? "顏色越深＝開完的村里越多。點地圖或上面的縣市按鈕，看各村里的里長票數。"
+    : MODE==="mayor"
     ? "顏色＝目前領先的政黨，顏色越深代表開出的投票所越多。點地圖或上面的縣市按鈕看明細。"
     : "顏色＝暫列當選席次最多的政黨，顏色越深代表開出越多。點地圖或上面的縣市按鈕看各選區。";
 }
-function select(c){ SEL=c; save(); render(); if(innerWidth<=900) document.getElementById("detail").scrollIntoView({behavior:"smooth",block:"start"}); }
+function select(c){ SEL=c; save(); render(); if(MODE==="village") loadVillage(false); if(innerWidth<=900) document.getElementById("detail").scrollIntoView({behavior:"smooth",block:"start"}); }
 function setMode(m){ MODE=m; save();
   document.getElementById("mMayor").setAttribute("aria-pressed",m==="mayor");
-  document.getElementById("mCouncil").setAttribute("aria-pressed",m==="council"); render(); }
+  document.getElementById("mCouncil").setAttribute("aria-pressed",m==="council");
+  document.getElementById("mVillage").setAttribute("aria-pressed",m==="village"); render(); if(m==="village") loadVillage(false); }
 document.getElementById("mMayor").onclick=()=>setMode("mayor");
 document.getElementById("mCouncil").onclick=()=>setMode("council");
+document.getElementById("mVillage").onclick=()=>setMode("village");
+
+/* ---------- 村里長 ---------- */
+const VIL={sum:null, county:{}, loading:false};
+let vKey="", VTOWN="", VQ="", VOPEN=new Set();
+async function loadVillage(force){
+  if(VIL.loading) return; VIL.loading=true;
+  try{
+    const t=Date.now();
+    const [a,b]=await Promise.all([
+      timedFetch(`villages/summary.json?t=${t}`,{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null),
+      timedFetch(`villages/${SEL}.json?t=${t}`,{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null)]);
+    if(a) VIL.sum=a; if(b) VIL.county[SEL]=b;
+  }finally{ VIL.loading=false; }
+  if(MODE==="village") render();
+}
+const vDone=r=>r&&r.stations>0&&r.reported>=r.stations;
+function vStatus(r){
+  if(!r) return ["抓取中",""];
+  const won=r.candidates.find(x=>x.elected);
+  const total=r.candidates.reduce((s,x)=>s+x.votes,0);
+  if(won) return ["當選","win"];
+  if(vDone(r)) return ["開完","done"];
+  if(!total) return ["尚未回報",""];
+  return [`${Math.round(r.reported/r.stations*100)}%`,""];
+}
+function vPaintMap(){
+  d3.selectAll("#map path.county").each(function(f){
+    const c=f.properties.COUNTYCODE, name=areaName(c), vs=VIL.sum&&VIL.sum.counties[c];
+    let fill="var(--land)", op=1, tip=`${name}｜村里長資料讀取中`;
+    if(vs&&vs.total){ fill="var(--ink)"; op=0.12+0.78*vs.done/vs.total; tip=`${name}｜村里長已開完 ${vs.done}／${vs.total} 個村里`; }
+    d3.select(this).attr("fill",fill).attr("fill-opacity",op).classed("sel",c===SEL).select("title").text(tip);
+  });
+  d3.selectAll("#map rect.hitbox").classed("sel",function(){ return this.getAttribute("data-c")===SEL; });
+  const t=d3.select("#map .seltag-t").text(`已選：${areaName(SEL)}`);
+  const n=t.node(); if(n){ const w=n.getComputedTextLength(); d3.select("#map .seltag-bg").attr("x",-w-12).attr("width",w+24); }
+}
+function vLegend(){
+  const box=document.getElementById("legend"); box.replaceChildren();
+  for(const [lab,op] of [["開完少",0.2],["開完一半",0.5],["幾乎開完",0.9]]){ const s=el("span"); const i=el("i"); i.style.background="var(--ink)"; i.style.opacity=op; s.append(i,lab); box.append(s); }
+}
+function vTotals(){
+  const t={total:0,done:0,counted:0,fetched:0,elected:{},leaders:{}};
+  if(!VIL.sum) return t;
+  for(const s of Object.values(VIL.sum.counties)){
+    t.total+=s.total; t.done+=s.done; t.counted+=s.counted; t.fetched+=s.fetched;
+    for(const [p,n] of Object.entries(s.elected)) t.elected[p]=(t.elected[p]||0)+n;
+    for(const [p,n] of Object.entries(s.leaders)) t.leaders[p]=(t.leaders[p]||0)+n;
+  }
+  return t;
+}
+function vSummary(){
+  const box=document.getElementById("summary"); box.replaceChildren();
+  const h=el("h3","sec-title"); h.append(el("span",null,"村里長 全國總覽"));
+  h.append(el("small",null, VIL.sum? `資料約每 5 分鐘更新・${new Date(VIL.sum.now*1000).toLocaleTimeString("zh-TW",{hour12:false})}` : "讀取中…")); box.append(h);
+  if(!VIL.sum){ box.append(el("div","empty","村里長資料讀取中。如果剛開始抓取，第一輪需要幾分鐘。")); return; }
+  const t=vTotals();
+  const k=el("div","kpis");
+  k.append(kpi("已開完的村里",t.total?(t.done/t.total*100).toFixed(1)+"%":"—",`${fmt(t.done)} / ${fmt(t.total)} 個`),
+           kpi("已有票數",`${fmt(t.counted)}`,`/ ${fmt(t.total)} 個村里`),
+           kpi("已抓到",`${fmt(t.fetched)}`,`/ ${fmt(t.total)} 個村里`));
+  box.append(k);
+  const sub=el("h3","sec-title"); sub.style.marginTop="16px"; sub.append(el("span",null,"已開完村里的當選人政黨"),el("small",null,"依中選會開完的村里")); box.append(sub);
+  const list=Object.entries(t.elected).sort((a,b)=>b[1]-a[1]);
+  if(list.length) box.append(partyRows(list.map(([p,n])=>({party:p,value:n,label:`${fmt(n)} 席`})),list[0][1]));
+  else box.append(el("div","empty","還沒有開完的村里。"));
+}
+function vVillageRow(t,vil,showTown){
+  const r=vil.r, key=SEL+"-"+t.d+"-"+vil.v;
+  const det=el("details","dist"); if(VOPEN.has(key)) det.open=true;
+  det.addEventListener("toggle",()=>{ det.open?VOPEN.add(key):VOPEN.delete(key); });
+  const sum=el("summary");
+  sum.append(el("span","dn",(showTown?t.name+" ":"")+vil.name));
+  const mid=el("span","chips");
+  const [st,cls]=vStatus(r);
+  if(r){
+    const cs=[...r.candidates].sort((a,b)=>b.votes-a.votes); const total=cs.reduce((s,x)=>s+x.votes,0);
+    if(total&&cs[0]){ const i=el("i"); i.style.background=pc(cs[0].party); mid.append(i, el("span",null,`${cs[0].name}・${ps(cs[0].party)} ${fmt(cs[0].votes)} 票`)); }
+    else if(cs.length===1) mid.append(el("span",null,`${cs[0].name}（同額競選）`));
+    else mid.append(el("span",null,`${cs.length} 位候選人`));
+  }
+  sum.append(mid, el("span","pill"+(cls?" "+cls:""),st)); det.append(sum);
+  const body=el("div","body");
+  if(r){
+    const cs=[...r.candidates].sort((a,b)=>b.votes-a.votes); const total=cs.reduce((s,x)=>s+x.votes,0);
+    body.append(el("div","empty",`開票 ${fmt(r.reported)} / ${fmt(r.stations)} 所・資料 ${r.updated||"—"}`));
+    for(const x of cs) body.append(candRow(x,total, x.elected?"won": (vDone(r)&&x===cs[0]&&total?"won":(total&&x===cs[0]?"lead":""))));
+  }else body.append(el("div","empty","這個村里的資料還在抓取中。"));
+  det.append(body); return det;
+}
+function vDetail(){
+  const box=document.getElementById("detail"); const name=areaName(SEL);
+  const data=VIL.county[SEL];
+  const k=MODE+SEL;
+  if(vKey!==k){
+    vKey=k; VTOWN=""; VQ=""; box.replaceChildren();
+    const head=el("div","detail-head"); head.append(el("h2",null,`${name}村里長`), el("span","num")); head.id="vHead"; box.append(head);
+    const ctl=el("div","vctl");
+    const sel=document.createElement("select"); sel.id="vTown"; sel.setAttribute("aria-label","選擇鄉鎮市區");
+    sel.addEventListener("change",()=>{ VTOWN=sel.value; vList(); });
+    const q=document.createElement("input"); q.type="search"; q.id="vSearch"; q.placeholder="搜尋村里名或候選人"; q.setAttribute("aria-label","搜尋村里名或候選人");
+    q.addEventListener("input",()=>{ VQ=q.value.trim(); vList(); });
+    const flt=el("div","vflt"); flt.id="vFlt";
+    ctl.append(sel,q); box.append(ctl, flt, Object.assign(el("div"),{id:"vList"}));
+  }
+  const sel=document.getElementById("vTown");
+  if(data && sel.options.length!==data.towns.length+1){
+    sel.replaceChildren(new Option("全部鄉鎮市區",""));
+    for(const t of data.towns) sel.append(new Option(t.name,t.d));
+    sel.value=VTOWN;
+  }
+  const vs=VIL.sum&&VIL.sum.counties[SEL];
+  document.querySelector("#vHead .num").textContent= vs? `${fmt(vs.total)} 個村里・已開完 ${fmt(vs.done)}` : "";
+  vList();
+}
+let VFLT="all";
+function vList(){
+  const box=document.getElementById("vList"); if(!box) return; box.replaceChildren();
+  const data=VIL.county[SEL];
+  const flt=document.getElementById("vFlt"); flt.replaceChildren();
+  for(const [k,lab] of [["all","全部"],["counting","開票中"],["done","已開完"]]){
+    const b=el("button",null,lab); b.type="button"; b.setAttribute("aria-pressed",VFLT===k); b.addEventListener("click",()=>{ VFLT=k; vList(); }); flt.append(b);
+  }
+  if(!data){ box.append(el("div","empty","這個縣市的村里長資料讀取中…")); return; }
+  let n=0; const MAX=300;
+  for(const t of data.towns){
+    if(VTOWN && t.d!==VTOWN) continue;
+    for(const vil of t.villages){
+      if(VQ && !(vil.name.includes(VQ) || t.name.includes(VQ) || (vil.r&&vil.r.candidates.some(x=>x.name.includes(VQ))))) continue;
+      if(VFLT==="done" && !vDone(vil.r)) continue;
+      if(VFLT==="counting" && vDone(vil.r)) continue;
+      n++; if(n>MAX) continue;
+      box.append(vVillageRow(t,vil,!VTOWN));
+    }
+  }
+  if(!n) box.append(el("div","empty","找不到符合的村里。"));
+  if(n>MAX) box.append(el("div","empty",`共 ${fmt(n)} 個村里，先列出前 ${MAX} 個。請選鄉鎮市區或輸入名稱縮小範圍。`));
+}
+function vCards(){
+  const box=document.getElementById("cards"); box.replaceChildren();
+  document.getElementById("cardsTitle").textContent="各縣市村里長一覽";
+  document.getElementById("cardsNote").textContent="色條深淺＝開完比例";
+  for(const a of DATA.areas){
+    const vs=VIL.sum&&VIL.sum.counties[a.c];
+    const b=el("button","card"+(a.c===SEL?" sel":"")); b.type="button"; b.addEventListener("click",()=>select(a.c));
+    const rp= vs&&vs.total? vs.done/vs.total : 0;
+    const top=el("div","top"); top.append(el("span",null,a.name), el("span","pill"+(rp>=1?" done":""), rp>=1?"開完":`${(rp*100).toFixed(0)}%`));
+    const who=el("div","who");
+    const el2= vs? Object.entries(vs.elected).sort((x,y)=>y[1]-x[1]).slice(0,3).map(([p,n])=>`${ps(p)}${n}`).join("・") : "";
+    who.textContent= el2 || (vs?"還沒有開完的村里":"讀取中…");
+    const meta=el("div","meta"); meta.append(el("span",null,"已開完"), el("span","num", vs?`${fmt(vs.done)}/${fmt(vs.total)}`:""));
+    const pr=el("div","prog"); const i=el("i"); i.style.width=(rp*100)+"%"; pr.append(i);
+    b.append(top,who,meta,pr); box.append(b);
+  }
+}
 
 /* 資料來源：本儲存庫的 data 分支。優先走 GitHub API（較即時），被限流時改讀 raw 檔（最多晚 5 分鐘） */
 const REPO=(()=>{
@@ -625,7 +800,7 @@ let loading=false;
 async function load(force){
   if(loading) return; loading=true;
   try{
-    DATA=await fetchData(force); render(); checkVersion();
+    DATA=await fetchData(force); render(); checkVersion(); if(MODE==="village") loadVillage(force);
   }catch(e){
     const bn=document.getElementById("banner"); bn.hidden=false; bn.className="banner bad";
     bn.textContent= (DATA? "這次讀取資料失敗，畫面先顯示上一份數字，稍後會自動再試。" : "讀不到開票資料，稍後會自動再試。可以按「立即更新」重試。")+`（原因：${e.message||e}）`;
