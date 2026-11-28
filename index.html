@@ -109,7 +109,7 @@ header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:spac
 .cand .vv small{display:block;color:var(--muted);font-size:12px}
 .cand .bar{grid-column:2 / 4;height:8px;background:var(--soft);border-radius:2px;overflow:hidden}
 .cand .bar i{display:block;height:100%}
-.cand.lead .nm::after{content:"領先";font-size:11px;font-weight:700;color:#fff;background:var(--ink);padding:0 6px;border-radius:3px}
+.cand.lead .nm::after{content:"領先";font-size:11px;font-weight:700;color:var(--bg);background:var(--ink);padding:0 6px;border-radius:3px}
 .cand.won .nm::after{content:"當選";font-size:11px;font-weight:700;color:#fff;background:var(--accent);padding:0 6px;border-radius:3px}
 .detail-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:baseline}
 .detail-head h2{margin:0;font-size:22px;font-weight:900}
@@ -502,19 +502,30 @@ const REPO=(()=>{
   if(h.endsWith(".github.io")){ const seg=location.pathname.split("/").filter(Boolean)[0]; return {owner:h.split(".")[0], repo:seg||h}; }
   return null;   // 本機測試：讀同資料夾的 data.json
 })();
-let lastSrc="", apiBlockedUntil=0;
+let lastSrc="", apiBlockedUntil=0, lastErr=[];
+function timedFetch(url,opt={},ms=15000){
+  const ac=new AbortController(); const t=setTimeout(()=>ac.abort(),ms);
+  return fetch(url,{...opt,signal:ac.signal}).finally(()=>clearTimeout(t));
+}
 async function fetchData(force){
-  if(!REPO){ const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) throw new Error(r.status); lastSrc="本機"; return r.json(); }
-  if(Date.now()>apiBlockedUntil){
+  lastErr=[];
+  if(!REPO){ const r=await timedFetch("data.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) throw new Error(r.status); lastSrc="本機"; return r.json(); }
+  const tries=[];
+  if(Date.now()>apiBlockedUntil) tries.push(["API",()=>timedFetch(`https://api.github.com/repos/${REPO.owner}/${REPO.repo}/contents/data.json?ref=data`,
+        {headers:{Accept:"application/vnd.github.raw"}, cache: force?"no-cache":"default"})]);
+  tries.push(["raw",()=>timedFetch(`https://raw.githubusercontent.com/${REPO.owner}/${REPO.repo}/data/data.json?t=${Math.floor(Date.now()/30000)}`,{cache:"no-store"})]);
+  for(const [name,go] of tries){
     try{
-      const r=await fetch(`https://api.github.com/repos/${REPO.owner}/${REPO.repo}/contents/data.json?ref=data`,
-        {headers:{Accept:"application/vnd.github.raw"}, cache: force?"no-cache":"default"});
-      if(r.ok){ lastSrc="api"; return r.json(); }
-      if(r.status===403||r.status===429){ apiBlockedUntil=Date.now()+10*60*1000; }
-    }catch(e){}
+      const r=await go();
+      if(r.ok){ const j=await r.json(); if(!j||!j.mayor) throw new Error("內容不完整"); lastSrc=name; return j; }
+      if(name==="API"&&(r.status===403||r.status===429)) apiBlockedUntil=Date.now()+10*60*1000;
+      lastErr.push(`${name} ${r.status}`);
+    }catch(e){
+      if(name==="API") apiBlockedUntil=Date.now()+3*60*1000;   // 手機網路常被 GitHub 限流，先改走 raw
+      lastErr.push(`${name} ${e.name==="AbortError"?"逾時":(e.message||e)}`);
+    }
   }
-  const r=await fetch(`https://raw.githubusercontent.com/${REPO.owner}/${REPO.repo}/data/data.json?t=${Math.floor(Date.now()/30000)}`,{cache:"no-store"});
-  if(!r.ok) throw new Error(r.status); lastSrc="raw"; return r.json();
+  throw new Error(lastErr.join("、"));
 }
 let loading=false;
 async function load(force){
@@ -523,7 +534,7 @@ async function load(force){
     DATA=await fetchData(force); render();
   }catch(e){
     const bn=document.getElementById("banner"); bn.hidden=false; bn.className="banner bad";
-    bn.textContent= DATA? "這次讀取資料失敗，畫面先顯示上一份數字，稍後會自動再試。" : "讀不到開票資料。可能是雲端還沒開始抓，或網路有問題；稍後會自動再試。";
+    bn.textContent= (DATA? "這次讀取資料失敗，畫面先顯示上一份數字，稍後會自動再試。" : "讀不到開票資料，稍後會自動再試。可以按「立即更新」重試。")+`（原因：${e.message||e}）`;
   }finally{ loading=false; }
 }
 /* 立即更新：15 秒內只會真的讀一次，避免連按 */
