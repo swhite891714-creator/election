@@ -1,0 +1,25 @@
+name: 更新村里長資料
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/5 * * * *"   # 備援：主程式停掉時自動接手
+
+permissions:
+  contents: write
+
+concurrency:
+  group: village
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: 掃描全台村里長開票頁，推到 village 分支
+        run: python3 villages.py --minutes 345
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}

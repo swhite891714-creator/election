@@ -33,6 +33,11 @@ jobs:
           else
             echo "還沒有 data 分支，先不放資料"
           fi
+          if git fetch -q --depth 1 origin village; then
+            git archive FETCH_HEAD villages | tar -x -C _site
+          else
+            echo "還沒有 village 分支"
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
