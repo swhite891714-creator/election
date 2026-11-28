@@ -1,0 +1,25 @@
+name: 更新開票資料
+
+on:
+  workflow_dispatch:        # 在 Actions 頁面按「Run workflow」手動啟動
+  schedule:
+    - cron: "*/5 * * * *"   # 備援：主程式停掉時，5 分鐘內自動接手
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scrape            # 同一時間只跑一個，下一個排隊接手
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: 每分鐘抓中選會資料並推到 data 分支
+        run: python3 scrape.py --minutes 345
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}

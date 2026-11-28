@@ -1,0 +1,1261 @@
+[
+ {
+  "c": "63000",
+  "name": "臺北市",
+  "type": "CM",
+  "districts": [
+   {
+    "y": "01",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "02",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "03",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "04",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "05",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "06",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "07",
+    "prefix": "T2",
+    "label": "平地原住民"
+   },
+   {
+    "y": "08",
+    "prefix": "T3",
+    "label": "山地原住民"
+   }
+  ]
+ },
+ {
+  "c": "65000",
+  "name": "新北市",
+  "type": "CM",
+  "districts": [
+   {
+    "y": "01",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "02",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "03",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "04",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "05",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "06",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "07",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "08",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "09",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "10",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "11",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "12",
+    "prefix": "T2",
+    "label": "平地原住民"
+   },
+   {
+    "y": "13",
+    "prefix": "T3",
+    "label": "山地原住民"
+   }
+  ]
+ },
+ {
+  "c": "68000",
+  "name": "桃園市",
+  "type": "CM",
+  "districts": [
+   {
+    "y": "01",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "02",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "03",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "04",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "05",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "06",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "07",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "08",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "09",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "10",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "11",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "12",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "13",
+    "prefix": "T2",
+    "label": "平地原住民"
+   },
+   {
+    "y": "14",
+    "prefix": "T3",
+    "label": "山地原住民"
+   }
+  ]
+ },
+ {
+  "c": "66000",
+  "name": "臺中市",
+  "type": "CM",
+  "districts": [
+   {
+    "y": "01",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "02",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "03",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "04",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "05",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "06",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "07",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "08",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "09",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "10",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "11",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "12",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "13",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "14",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "15",
+    "prefix": "T2",
+    "label": "平地原住民"
+   },
+   {
+    "y": "16",
+    "prefix": "T3",
+    "label": "山地原住民"
+   },
+   {
+    "y": "17",
+    "prefix": "T3",
+    "label": "山地原住民"
+   }
+  ]
+ },
+ {
+  "c": "67000",
+  "name": "臺南市",
+  "type": "CM",
+  "districts": [
+   {
+    "y": "01",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "02",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "03",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "04",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "05",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "06",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "07",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "08",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "09",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "10",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "11",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "12",
+    "prefix": "T2",
+    "label": "平地原住民"
+   },
+   {
+    "y": "13",
+    "prefix": "T3",
+    "label": "山地原住民"
+   }
+  ]
+ },
+ {
+  "c": "64000",
+  "name": "高雄市",
+  "type": "CM",
+  "districts": [
+   {
+    "y": "01",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "02",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "03",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "04",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "05",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "06",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "07",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "08",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "09",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "10",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "11",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "12",
+    "prefix": "T2",
+    "label": "平地原住民"
+   },
+   {
+    "y": "13",
+    "prefix": "T3",
+    "label": "山地原住民"
+   },
+   {
+    "y": "14",
+    "prefix": "T3",
+    "label": "山地原住民"
+   },
+   {
+    "y": "15",
+    "prefix": "T3",
+    "label": "山地原住民"
+   }
+  ]
+ },
+ {
+  "c": "10004",
+  "name": "新竹縣",
+  "type": "CO",
+  "districts": [
+   {
+    "y": "01",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "02",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "03",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "04",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "05",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "06",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "07",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "08",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "09",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "10",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "11",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "12",
+    "prefix": "T2",
+    "label": "平地原住民"
+   },
+   {
+    "y": "13",
+    "prefix": "T3",
+    "label": "山地原住民"
+   },
+   {
+    "y": "14",
+    "prefix": "T3",
+    "label": "山地原住民"
+   }
+  ]
+ },
+ {
+  "c": "10005",
+  "name": "苗栗縣",
+  "type": "CO",
+  "districts": [
+   {
+    "y": "01",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "02",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "03",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "04",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "05",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "06",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "07",
+    "prefix": "T2",
+    "label": "平地原住民"
+   },
+   {
+    "y": "08",
+    "prefix": "T3",
+    "label": "山地原住民"
+   }
+  ]
+ },
+ {
+  "c": "10007",
+  "name": "彰化縣",
+  "type": "CO",
+  "districts": [
+   {
+    "y": "01",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "02",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "03",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "04",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "05",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "06",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "07",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "08",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "09",
+    "prefix": "T2",
+    "label": "平地原住民"
+   },
+   {
+    "y": "10",
+    "prefix": "T3",
+    "label": "山地原住民"
+   }
+  ]
+ },
+ {
+  "c": "10008",
+  "name": "南投縣",
+  "type": "CO",
+  "districts": [
+   {
+    "y": "01",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "02",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "03",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "04",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "05",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "06",
+    "prefix": "T2",
+    "label": "平地原住民"
+   },
+   {
+    "y": "07",
+    "prefix": "T3",
+    "label": "山地原住民"
+   },
+   {
+    "y": "08",
+    "prefix": "T3",
+    "label": "山地原住民"
+   }
+  ]
+ },
+ {
+  "c": "10009",
+  "name": "雲林縣",
+  "type": "CO",
+  "districts": [
+   {
+    "y": "01",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "02",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "03",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "04",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "05",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "06",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "07",
+    "prefix": "T2",
+    "label": "平地原住民"
+   },
+   {
+    "y": "08",
+    "prefix": "T3",
+    "label": "山地原住民"
+   }
+  ]
+ },
+ {
+  "c": "10010",
+  "name": "嘉義縣",
+  "type": "CO",
+  "districts": [
+   {
+    "y": "01",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "02",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "03",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "04",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "05",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "06",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "07",
+    "prefix": "T3",
+    "label": "山地原住民"
+   }
+  ]
+ },
+ {
+  "c": "10013",
+  "name": "屏東縣",
+  "type": "CO",
+  "districts": [
+   {
+    "y": "01",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "02",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "03",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "04",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "05",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "06",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "07",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "08",
+    "prefix": "T2",
+    "label": "平地原住民"
+   },
+   {
+    "y": "09",
+    "prefix": "T3",
+    "label": "山地原住民"
+   },
+   {
+    "y": "10",
+    "prefix": "T3",
+    "label": "山地原住民"
+   },
+   {
+    "y": "11",
+    "prefix": "T3",
+    "label": "山地原住民"
+   },
+   {
+    "y": "12",
+    "prefix": "T3",
+    "label": "山地原住民"
+   },
+   {
+    "y": "13",
+    "prefix": "T3",
+    "label": "山地原住民"
+   },
+   {
+    "y": "14",
+    "prefix": "T3",
+    "label": "山地原住民"
+   },
+   {
+    "y": "15",
+    "prefix": "T3",
+    "label": "山地原住民"
+   },
+   {
+    "y": "16",
+    "prefix": "T3",
+    "label": "山地原住民"
+   }
+  ]
+ },
+ {
+  "c": "10002",
+  "name": "宜蘭縣",
+  "type": "CO",
+  "districts": [
+   {
+    "y": "01",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "02",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "03",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "04",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "05",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "06",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "07",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "08",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "09",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "10",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "11",
+    "prefix": "T2",
+    "label": "平地原住民"
+   },
+   {
+    "y": "12",
+    "prefix": "T3",
+    "label": "山地原住民"
+   },
+   {
+    "y": "13",
+    "prefix": "T3",
+    "label": "山地原住民"
+   }
+  ]
+ },
+ {
+  "c": "10015",
+  "name": "花蓮縣",
+  "type": "CO",
+  "districts": [
+   {
+    "y": "01",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "02",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "03",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "04",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "05",
+    "prefix": "T2",
+    "label": "平地原住民"
+   },
+   {
+    "y": "06",
+    "prefix": "T2",
+    "label": "平地原住民"
+   },
+   {
+    "y": "07",
+    "prefix": "T2",
+    "label": "平地原住民"
+   },
+   {
+    "y": "08",
+    "prefix": "T3",
+    "label": "山地原住民"
+   },
+   {
+    "y": "09",
+    "prefix": "T3",
+    "label": "山地原住民"
+   },
+   {
+    "y": "10",
+    "prefix": "T3",
+    "label": "山地原住民"
+   }
+  ]
+ },
+ {
+  "c": "10014",
+  "name": "臺東縣",
+  "type": "CO",
+  "districts": [
+   {
+    "y": "01",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "02",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "03",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "04",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "05",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "06",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "07",
+    "prefix": "T2",
+    "label": "平地原住民"
+   },
+   {
+    "y": "08",
+    "prefix": "T2",
+    "label": "平地原住民"
+   },
+   {
+    "y": "09",
+    "prefix": "T2",
+    "label": "平地原住民"
+   },
+   {
+    "y": "10",
+    "prefix": "T2",
+    "label": "平地原住民"
+   },
+   {
+    "y": "11",
+    "prefix": "T2",
+    "label": "平地原住民"
+   },
+   {
+    "y": "12",
+    "prefix": "T3",
+    "label": "山地原住民"
+   },
+   {
+    "y": "13",
+    "prefix": "T3",
+    "label": "山地原住民"
+   },
+   {
+    "y": "14",
+    "prefix": "T3",
+    "label": "山地原住民"
+   },
+   {
+    "y": "15",
+    "prefix": "T3",
+    "label": "山地原住民"
+   },
+   {
+    "y": "16",
+    "prefix": "T3",
+    "label": "山地原住民"
+   }
+  ]
+ },
+ {
+  "c": "10016",
+  "name": "澎湖縣",
+  "type": "CO",
+  "districts": [
+   {
+    "y": "01",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "02",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "03",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "04",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "05",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "06",
+    "prefix": "T1",
+    "label": ""
+   }
+  ]
+ },
+ {
+  "c": "09020",
+  "name": "金門縣",
+  "type": "CO",
+  "districts": [
+   {
+    "y": "01",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "02",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "03",
+    "prefix": "T1",
+    "label": ""
+   }
+  ]
+ },
+ {
+  "c": "09007",
+  "name": "連江縣",
+  "type": "CO",
+  "districts": [
+   {
+    "y": "01",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "02",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "03",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "04",
+    "prefix": "T1",
+    "label": ""
+   }
+  ]
+ },
+ {
+  "c": "10017",
+  "name": "基隆市",
+  "type": "CI",
+  "districts": [
+   {
+    "y": "01",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "02",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "03",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "04",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "05",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "06",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "07",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "08",
+    "prefix": "T2",
+    "label": "平地原住民"
+   },
+   {
+    "y": "09",
+    "prefix": "T3",
+    "label": "山地原住民"
+   }
+  ]
+ },
+ {
+  "c": "10018",
+  "name": "新竹市",
+  "type": "CI",
+  "districts": [
+   {
+    "y": "01",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "02",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "03",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "04",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "05",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "06",
+    "prefix": "T2",
+    "label": "平地原住民"
+   },
+   {
+    "y": "07",
+    "prefix": "T3",
+    "label": "山地原住民"
+   }
+  ]
+ },
+ {
+  "c": "10020",
+  "name": "嘉義市",
+  "type": "CI",
+  "districts": [
+   {
+    "y": "01",
+    "prefix": "T1",
+    "label": ""
+   },
+   {
+    "y": "02",
+    "prefix": "T1",
+    "label": ""
+   }
+  ]
+ }
+]
